@@ -159,6 +159,11 @@ function App() {
             <h2 className="mega mega--left rv">
               Imagine what we can build together.
             </h2>
+            <ul className="services rv" aria-label="Services">
+              {['Websites', 'Web apps', 'Lead generation', 'Cold email campaigns'].map((s) => (
+                <li key={s} className="label-sm">{s}</li>
+              ))}
+            </ul>
           </div>
         </section>
 
