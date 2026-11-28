@@ -776,7 +776,10 @@ hr.dashed { border: 0; border-top: 1px dashed var(--color-line); margin: 0; widt
   padding: 41px calc(var(--gutter) + 28px) 120px var(--gutter);
 }
 .contact__form-wrap { grid-column: 2; display: flex; flex-direction: column; gap: 31px; }
-.contact-form-section .heading { grid-column: 1; }
+.contact__lead { grid-column: 1; display: flex; flex-direction: column; gap: 18px; align-items: flex-start; }
+.hire-cta { margin: 0; color: var(--color-muted); transition: color 0.3s ease; }
+.hire-cta .text-link { margin-left: 6px; }
+.hire-cta.is-on { color: var(--color-bright); }
 .contact-form { display: flex; flex-direction: column; gap: 24px; }
 .field { display: flex; flex-direction: column; gap: 8px; }
 .field input, .field textarea {
@@ -852,7 +855,10 @@ hr.dashed { border: 0; border-top: 1px dashed var(--color-line); margin: 0; widt
   .timeline__item, .skills__row { grid-template-columns: 1fr; gap: 8px; }
   .contact { grid-template-columns: 1fr; align-content: end; }
   .contact-form-section { grid-template-columns: 1fr; row-gap: 31px; padding: 41px var(--gutter) 80px; }
-  .contact__form-wrap, .contact-form-section .heading { grid-column: 1; }
+  .contact__form-wrap, .contact__lead { grid-column: 1; display: flex; flex-direction: column; gap: 18px; align-items: flex-start; }
+.hire-cta { margin: 0; color: var(--color-muted); transition: color 0.3s ease; }
+.hire-cta .text-link { margin-left: 6px; }
+.hire-cta.is-on { color: var(--color-bright); }
 }
 
 @media (prefers-reduced-motion: reduce) {

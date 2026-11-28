@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { send } from '@emailjs/browser'
+import { Link } from 'react-router-dom'
 import Header from './components/Header'
 import Footer from './components/Footer'
 import Project from './components/Project'
@@ -162,7 +163,12 @@ function App() {
         </section>
 
         <section className="contact-form-section">
-          <h2 className="heading rv">Let's get to work.</h2>
+          <div className="contact__lead">
+            <h2 className="heading rv">Let's get to work.</h2>
+            <p className={`hire-cta label-sm rv ${topic === 'Job opportunity' ? 'is-on' : ''}`}>
+              Hiring for a role? <Link className="text-link" to="/resume">See my résumé →</Link>
+            </p>
+          </div>
           <div className="contact__form-wrap">
             <form
               ref={formRef}
