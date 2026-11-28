@@ -715,6 +715,32 @@ hr.dashed { border: 0; border-top: 1px dashed var(--color-line); margin: 0; widt
 .resume .btn-pill, .resume .btn-ghost { text-decoration: none; }
 .page-loading { min-height: 100vh; background: var(--color-canvas); }
 
+.coded { list-style: none; margin: 0; padding: 0; border-top: 1px dashed var(--color-line); }
+.coded__item {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 24px;
+  padding: 24px 0;
+  border-bottom: 1px dashed var(--color-line);
+  align-items: start;
+}
+.coded__shot {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 10px;
+  border: 1px solid var(--color-line);
+  transition: transform 0.4s ease, border-color 0.4s ease;
+}
+.coded__item:hover .coded__shot { transform: translateY(-3px); border-color: var(--color-accent); }
+.coded__body { display: flex; flex-direction: column; gap: 10px; }
+.coded__desc { margin: 0; font-size: 15px; line-height: 1.45; }
+.coded__links { display: flex; gap: 20px; }
+@media (max-width: 640px) {
+  .coded__item { grid-template-columns: 1fr; }
+}
+
 /* 8 · Contact */
 .contact__doors { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; }
 .contact__doors .btn-ghost { padding: 13px 22px; }

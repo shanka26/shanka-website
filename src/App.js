@@ -6,51 +6,8 @@ import Project from './components/Project'
 import BehindTheBuild from './components/BehindTheBuild'
 import StoryCanvas from './story/StoryCanvas'
 import useReveal from './useReveal'
-import pomonotoScreen from './res/pomonotoMock.webp'
-import guidedlyScreen from './res/guidedlyMock.jpg'
-import aiTradingJournalScreen from './res/tradeDropScreen.png'
-import unwineScreen from './res/unwine_screenshot.png'
-import freeCurrentScreen from './res/freeCurrentScreen.jpg'
+import { STUDIO_PROJECTS as PROJECTS } from './data/projects'
 import './App.css'
-
-const PROJECTS = [
-  {
-    title: 'Free Current',
-    image: freeCurrentScreen,
-    tags: ['React', 'Supabase', 'Studio'],
-    badges: ['Co-founder', 'Launching soon'],
-    description: 'A boutique studio crafting cinematic websites for identity-driven brands.',
-  },
-  {
-    title: 'TradeDrop',
-    image: aiTradingJournalScreen,
-    tags: ['Next.js', 'OCR', 'OpenAI'],
-    link: 'https://trade-drop.vercel.app/',
-    badge: 'Beta',
-    description: 'Reads trades from screenshots with OCR and AI, then coaches you with insights.',
-  },
-  {
-    title: 'UnWine & Co',
-    image: unwineScreen,
-    tags: ['Client work', 'Design', 'AI-built'],
-    link: 'https://unwine.lovable.app/',
-    description: 'A wine lounge and bakery site built to turn atmosphere into reservations.',
-  },
-  {
-    title: 'Guidedly',
-    image: guidedlyScreen,
-    tags: ['React', 'Text-to-speech'],
-    link: 'https://guidedly.netlify.app/',
-    description: 'Turns your own mantras into guided meditations.',
-  },
-  {
-    title: 'Pomonoto',
-    image: pomonotoScreen,
-    tags: ['React', 'Django', 'Auth'],
-    link: 'https://pomonoto.netlify.app/',
-    description: 'A Pomodoro timer whose notes vanish while you work and return on your break.',
-  },
-]
 
 const PROJECT_IMAGES = PROJECTS.map((p) => p.image)
 
@@ -138,11 +95,11 @@ function App() {
         <section ref={introRef} id="intro" className="hero" data-stage="hero">
           <div className="hero__desk" aria-hidden="true" />
           <div className="hero__lockup">
-            <p className="tagline rv">Full-stack software engineer · Little Rock, AR</p>
+            <p className="tagline rv">Websites &amp; web products · Little Rock, AR</p>
             <h1 className="wordmark rv">Shanka</h1>
           </div>
           <p className="hero__intro body-copy rv">
-            Hi, I'm Shamarl, though most people call me Shanka. I build for the web, for teams and clients.
+            Hi, I'm Shamarl, though most people call me Shanka. I build websites and products for brands, fast with AI and finished by hand.
           </p>
           <span className="scroll-cue label-sm">
             <span className="scroll-cue__dot" /> Scroll to continue
