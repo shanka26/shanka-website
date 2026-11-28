@@ -17,7 +17,7 @@ export const STUDIO_PROJECTS = [
     title: 'UnWine & Co',
     image: unwineScreen,
     tags: ['Client work', 'Design', 'AI-built'],
-    link: 'https://unwine.lovable.app/',
+    link: 'https://unwineandco.com/',
     description: 'A wine lounge and bakery site built to turn atmosphere into reservations.',
   },
   {

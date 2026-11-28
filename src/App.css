@@ -390,6 +390,17 @@ hr.dashed { border: 0; border-top: 1px dashed var(--color-line); margin: 0; widt
 .project__text { display: flex; flex-direction: column; gap: var(--gap); max-width: 440px; }
 .project__fallback { display: none; border-radius: var(--radius-card); }
 .no-webgl .project__fallback { display: block; }
+.project__fallback-link { display: contents; }
+.project__title-link { color: inherit; text-decoration: none; display: inline-flex; align-items: flex-start; gap: 0.12em; }
+.project__arrow {
+  font-size: 0.45em;
+  color: var(--color-accent);
+  transform: translate(-4px, 4px);
+  opacity: 0.6;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+.project__title-link:hover .project__arrow, .project__title-link:focus-visible .project__arrow { transform: translate(2px, -2px); opacity: 1; }
+.project__title-link:hover { color: var(--color-bright); }
 
 .badge {
   margin-left: 0;
@@ -736,6 +747,9 @@ hr.dashed { border: 0; border-top: 1px dashed var(--color-line); margin: 0; widt
 }
 .coded__item:hover .coded__shot { transform: translateY(-3px); border-color: var(--color-accent); }
 .coded__body { display: flex; flex-direction: column; gap: 10px; }
+.coded__title { color: inherit; text-decoration: none; transition: color 0.3s ease; }
+.coded__title span { color: var(--color-accent); font-size: 0.8em; }
+.coded__title:hover, .coded__item:hover .coded__title { color: var(--color-bright); }
 .coded__desc { margin: 0; font-size: 15px; line-height: 1.45; }
 .coded__links { display: flex; gap: 20px; }
 @media (max-width: 640px) {
