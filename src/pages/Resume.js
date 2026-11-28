@@ -70,9 +70,15 @@ export default function Resume() {
           <ul className="coded">
             {CODED_PROJECTS.map((p) => (
               <li key={p.title} className="coded__item rv">
-                <img className="coded__shot" src={p.image} alt={`${p.title} screenshot`} loading="lazy" />
+                <a href={p.link} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true">
+                  <img className="coded__shot" src={p.image} alt="" loading="lazy" />
+                </a>
                 <div className="coded__body">
-                  <h3 className="label-lg">{p.title}</h3>
+                  <h3 className="label-lg">
+                    <a className="coded__title" href={p.link} target="_blank" rel="noopener noreferrer">
+                      {p.title} <span aria-hidden="true">↗</span>
+                    </a>
+                  </h3>
                   <p className="coded__desc">{p.description}</p>
                   <p className="label-sm muted">{p.stack.join(' · ')}</p>
                   <div className="coded__links">

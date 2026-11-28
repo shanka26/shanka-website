@@ -15,7 +15,15 @@ const Project = ({ title, description, image, tags, link, badge, badges, index }
             ))}
           </span>
         )}
-        <h3 className="heading rv">{title}.</h3>
+        <h3 className="heading rv">
+          {link ? (
+            <a className="project__title-link" href={link} target="_blank" rel="noopener noreferrer">
+              {title}.<span className="project__arrow" aria-hidden="true">↗</span>
+            </a>
+          ) : (
+            `${title}.`
+          )}
+        </h3>
         <p className="body-copy rv">{description}</p>
         <ul className="tags rv">
           {tags.map((tag) => (
@@ -27,7 +35,13 @@ const Project = ({ title, description, image, tags, link, badge, badges, index }
             Visit site ↗
           </a>
         )}
-        <img className="project__fallback" src={image} alt={`${title} screenshot`} loading="lazy" />
+        {link ? (
+          <a className="project__fallback-link" href={link} target="_blank" rel="noopener noreferrer" tabIndex={-1}>
+            <img className="project__fallback" src={image} alt={`${title} screenshot`} loading="lazy" />
+          </a>
+        ) : (
+          <img className="project__fallback" src={image} alt={`${title} screenshot`} loading="lazy" />
+        )}
       </div>
     </section>
   )
