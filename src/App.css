@@ -713,6 +713,7 @@ hr.dashed { border: 0; border-top: 1px dashed var(--color-line); margin: 0; widt
 .resume__block { display: flex; flex-direction: column; gap: var(--gap); }
 .resume__cta { margin: 0; }
 .resume .btn-pill, .resume .btn-ghost { text-decoration: none; }
+.footer__news { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
 .page-loading { min-height: 100vh; background: var(--color-canvas); }
 
 .coded { list-style: none; margin: 0; padding: 0; border-top: 1px dashed var(--color-line); }

@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
 
-const BLOG_URL = 'https://shankatech.hashnode.dev/'
+import { NEWSLETTER_URL } from '../data/newsletter'
 
 // On the home page, Intro/Work/Contact scroll to their section.
 // On other pages (e.g. /resume) they link back to the home page section.
@@ -18,9 +18,9 @@ const Header = ({ active, sections }) => {
     { key: 'intro', label: 'Intro' },
     { key: 'work', label: 'Work' },
     { key: 'resume', label: 'Résumé', to: '/resume' },
-    { key: 'blog', label: 'Blog', href: BLOG_URL },
+    NEWSLETTER_URL && { key: 'newsletter', label: 'Newsletter', href: NEWSLETTER_URL },
     { key: 'contact', label: 'Contact' },
-  ]
+  ].filter(Boolean)
 
   const cls = (key) => `nav__item ${active === key ? 'is-active' : ''}`
 
