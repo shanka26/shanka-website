@@ -97,10 +97,10 @@ function App() {
           <div className="hero__desk" aria-hidden="true" />
           <div className="hero__lockup">
             <p className="tagline rv">Websites &amp; web products · Little Rock, AR</p>
-            <h1 className="wordmark rv">Shanka</h1>
+            <h1 className="wordmark wordmark--company rv">Shanka Tech</h1>
           </div>
           <p className="hero__intro body-copy rv">
-            Hi, I'm Shamarl, though most people call me Shanka. I build websites and products for brands, fast with AI and finished by hand.
+            Hi, I'm Shamarl, though some people call me Shanka. I build websites and products for brands, fast with AI and finished by hand.
           </p>
           <span className="scroll-cue label-sm">
             <span className="scroll-cue__dot" /> Scroll to continue
