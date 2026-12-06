@@ -90,6 +90,7 @@ img { display: block; max-width: 100%; }
   line-height: 0.8;
   margin: 0;
 }
+.wordmark--company { font-size: clamp(48px, 10vw, 168px); white-space: nowrap; }
 
 .mega {
   font-size: clamp(40px, 6.2vw, 96px);
