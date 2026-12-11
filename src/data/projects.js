@@ -10,7 +10,8 @@ export const STUDIO_PROJECTS = [
     title: 'Free Current',
     image: freeCurrentScreen,
     tags: ['Studio', 'AI-built', 'Supabase'],
-    badges: ['Co-founder', 'Launching soon'],
+    badges: ['Co-founder'],
+    link: 'https://free-current.vercel.app/',
     description: 'A boutique studio crafting cinematic websites for identity-driven brands.',
   },
   {
