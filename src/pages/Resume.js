@@ -57,7 +57,7 @@ export default function Resume() {
                     ))}
                   </ul>
                   {job.org === 'Independent' && (
-                    <Link className="text-link" to="/#work">See the client work</Link>
+                    <Link className="text-link" to="/#work">See what I build</Link>
                   )}
                 </div>
               </li>

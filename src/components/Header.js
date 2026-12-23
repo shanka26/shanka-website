@@ -16,7 +16,7 @@ const Header = ({ active, sections }) => {
 
   const items = [
     { key: 'intro', label: 'Intro' },
-    { key: 'work', label: 'Work' },
+    { key: 'work', label: 'Services' },
     { key: 'resume', label: 'Résumé', to: '/resume' },
     NEWSLETTER_URL && { key: 'newsletter', label: 'Newsletter', href: NEWSLETTER_URL },
     { key: 'contact', label: 'Contact' },
