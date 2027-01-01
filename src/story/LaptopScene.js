@@ -1,6 +1,7 @@
 import * as THREE from 'three'
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
+import { drawServiceScreen } from './serviceScreens'
 
 // Palette (kept in sync with App.css)
 const C = {
@@ -131,7 +132,7 @@ function makeRadialTexture(inner, outer) {
 }
 
 export default class LaptopScene {
-  constructor(canvas, { projectImages = [] } = {}) {
+  constructor(canvas, { serviceIds = [] } = {}) {
     this.canvas = canvas
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' })
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
@@ -146,7 +147,7 @@ export default class LaptopScene {
 
     this._buildLights()
     this._buildLaptop()
-    this._buildScreens(projectImages)
+    this._buildScreens(serviceIds)
     this.resize()
   }
 
@@ -280,35 +281,25 @@ export default class LaptopScene {
     this.lid.add(glow)
   }
 
-  _buildScreens(projectImages) {
+  _buildScreens(serviceIds) {
     this.screens = { logo: makeCanvasScreen('logo'), code: makeCanvasScreen('code'), resume: makeCanvasScreen('resume') }
-    const loader = new THREE.TextureLoader()
-    projectImages.forEach((src, i) => {
-      const tex = loader.load(src, (t) => this._cover(t))
+    serviceIds.forEach((id) => {
+      const tex = new THREE.CanvasTexture(drawServiceScreen(document.createElement('canvas'), id))
       tex.colorSpace = THREE.SRGBColorSpace
       tex.anisotropy = 8
-      this.screens[`p${i}`] = tex
+      this.screens[id] = tex
     })
+    // The first draw can happen before Inter arrives: redraw once it has.
+    document.fonts?.load('500 32px Inter').then(() => {
+      if (this.disposed) return
+      serviceIds.forEach((id) => {
+        drawServiceScreen(this.screens[id].image, id)
+        this.screens[id].needsUpdate = true
+      })
+    }).catch(() => {})
     this.currentScreen = null
     this.screenFlash = 1
     this.setScreen('logo')
-  }
-
-  // Crop an image texture to the screen's aspect (object-fit: cover, anchored top).
-  _cover(tex) {
-    const img = tex.image
-    if (!img) return
-    const screenAspect = SCREEN_W / SCREEN_H
-    const imgAspect = img.width / img.height
-    tex.wrapS = tex.wrapT = THREE.ClampToEdgeWrapping
-    if (imgAspect > screenAspect) {
-      tex.repeat.set(screenAspect / imgAspect, 1)
-      tex.offset.set((1 - tex.repeat.x) / 2, 0)
-    } else {
-      tex.repeat.set(1, imgAspect / screenAspect)
-      tex.offset.set(0, 1 - tex.repeat.y)
-    }
-    tex.needsUpdate = true
   }
 
   setScreen(key) {
@@ -359,6 +350,7 @@ export default class LaptopScene {
   }
 
   dispose() {
+    this.disposed = true
     this.renderer.dispose()
     Object.values(this.screens).forEach((t) => t.dispose())
   }

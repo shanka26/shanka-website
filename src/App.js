@@ -3,21 +3,25 @@ import { send } from '@emailjs/browser'
 import { Link } from 'react-router-dom'
 import Header from './components/Header'
 import Footer from './components/Footer'
-import Project from './components/Project'
-import BehindTheBuild from './components/BehindTheBuild'
+import ServicePicker from './components/ServicePicker'
+import ServiceDetail from './components/ServiceDetail'
 import StoryCanvas from './story/StoryCanvas'
 import useReveal from './useReveal'
-import { STUDIO_PROJECTS as PROJECTS } from './data/projects'
+import { SERVICES } from './data/services'
 import './App.css'
 
-const PROJECT_IMAGES = PROJECTS.map((p) => p.image)
+// The contact form covers every service, plus messages that aren't about one.
+const OTHER_TOPICS = ['Job opportunity', 'Something else']
+const TOPICS = [...SERVICES.map((s) => s.label), ...OTHER_TOPICS]
 
 function App() {
   const introRef = useRef(null)
   const workRef = useRef(null)
   const contactRef = useRef(null)
-  const [topic, setTopic] = useState('Project')
-  const formRef = useRef(null)
+  const [serviceId, setServiceId] = useState(SERVICES[0].id)
+  const [topic, setTopic] = useState(SERVICES[0].label)
+  const service = SERVICES.find((s) => s.id === serviceId)
+  const isServiceTopic = !OTHER_TOPICS.includes(topic)
   const [active, setActive] = useState('intro')
 
   const [emailName, setEmailName] = useState('')
@@ -56,8 +60,24 @@ function App() {
     return () => observer.disconnect()
   }, [])
 
+  const scrollTo = (ref) => ref.current?.scrollIntoView({ behavior: 'smooth' })
+
+  const pickService = (id) => {
+    setServiceId(id)
+    setTopic(SERVICES.find((s) => s.id === id).label)
+    scrollTo(workRef)
+  }
+
+  // Keep the page in step when the topic is changed inside the form.
+  const pickTopic = (t) => {
+    setTopic(t)
+    const match = SERVICES.find((s) => s.label === t)
+    if (match) setServiceId(match.id)
+  }
+
   const sendEmail = () => {
-    if (!/\S+@\S+\.\S+/.test(emailAddress) || emailMessage.trim() === '') {
+    // A picked service already says what they want, so the message is optional.
+    if (!/\S+@\S+\.\S+/.test(emailAddress) || (!isServiceTopic && emailMessage.trim() === '')) {
       setEmailStatus('error')
       return
     }
@@ -87,96 +107,39 @@ function App() {
         </svg>
       </div>
 
-      <StoryCanvas projectImages={PROJECT_IMAGES} />
+      <StoryCanvas service={serviceId} />
 
       <Header active={active} sections={{ intro: introRef, work: workRef, contact: contactRef }} />
 
       <main>
-        {/* 1 — Hero: the laptop lies closed on the desk */}
+        {/* 1. Ask: what do they need? */}
         <section ref={introRef} id="intro" className="hero" data-stage="hero">
           <div className="hero__desk" aria-hidden="true" />
           <div className="hero__lockup">
-            <p className="tagline rv">Websites &amp; web products · Little Rock, AR</p>
-            <h1 className="wordmark wordmark--company rv">Shanka Tech</h1>
+            <p className="tagline rv">Shanka Tech · Little Rock, AR</p>
+            <h1 className="hero__title rv">What do you need built?</h1>
+            <p className="hero__intro body-copy rv">
+              Hi, I'm Shamarl. I build websites and products for brands, fast with AI and finished by hand.
+            </p>
           </div>
-          <p className="hero__intro body-copy rv">
-            Hi, I'm Shamarl, though some people call me Shanka. I build websites and products for brands, fast with AI and finished by hand.
-          </p>
-          <span className="scroll-cue label-sm">
-            <span className="scroll-cue__dot" /> Scroll to continue
-          </span>
+          <ServicePicker picked={serviceId} onPick={pickService} />
         </section>
 
-        {/* 2 — The lid opens */}
-        <section className="beat reveal" data-stage="reveal">
-          <h2 className="heading reveal__left rv">
-            From first
-            <br />
-            sketch
-          </h2>
-          <p className="heading reveal__right rv">
-            to shipped
-            <br />
-            product.
-          </p>
+        {/* 2. Answer: what that type of work includes */}
+        <section ref={workRef} id="work" className="service" data-stage="service">
+          <ServiceDetail service={service} onStart={() => scrollTo(contactRef)} onBack={() => scrollTo(introRef)} />
         </section>
 
-        {/* 4 — Pinned glowing word + project strip */}
-        <section className="word" data-stage="word" data-progress>
-          <div className="word__pin">
-            <span className="label-lg word__kicker">Built fast,</span>
-            <h2 className="word__big">hand-checked</h2>
-            <div className="word__strip" aria-hidden="true">
-              {PROJECTS.map((p) => (
-                <img key={p.title} src={p.image} alt="" />
-              ))}
-            </div>
-            <span className="scroll-cue label-sm">
-              <span className="scroll-cue__dot" /> Scroll to continue
-            </span>
-          </div>
-        </section>
-
-        {/* 5 — One beat per project; the laptop screen shows each one */}
-        <div ref={workRef} id="work">
-          <header className="section-intro">
-            <h2 className="heading rv">Selected work.</h2>
-          </header>
-          {PROJECTS.map((project, i) => (
-            <Project key={project.title} index={i} total={PROJECTS.length} {...project} />
-          ))}
-        </div>
-
-        {/* 6 — Light section: the laptop steps aside */}
-        <section className="cards" data-stage="away">
-          <h2 className="heading rv">Behind the build.</h2>
-          <BehindTheBuild />
-        </section>
-
-        {/* 8 — Contact: the laptop returns, half-closed */}
-        <section ref={contactRef} id="contact" className="beat contact" data-stage="contact">
-          <div className="contact__main">
-            <h2 className="mega mega--left rv">
-              Imagine what we can build together.
-            </h2>
-            <ul className="services rv" aria-label="Services">
-              {['Websites', 'Web apps', 'Lead generation', 'Cold email campaigns'].map((s) => (
-                <li key={s} className="label-sm">{s}</li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        <section className="contact-form-section">
+        {/* 3. Act: the form, already set to their choice */}
+        <section ref={contactRef} id="contact" className="contact-form-section" data-stage="away">
           <div className="contact__lead">
-            <h2 className="heading rv">Let's get to work.</h2>
-            <p className={`hire-cta label-sm rv ${topic === 'Job opportunity' ? 'is-on' : ''}`}>
+            <h2 className="heading rv">{isServiceTopic ? service.form : "Let's talk."}</h2>
+            <p className={`hire-cta label-sm ${topic === 'Job opportunity' ? 'is-on' : ''}`}>
               Hiring for a role? <Link className="text-link" to="/resume">See my résumé →</Link>
             </p>
           </div>
           <div className="contact__form-wrap">
             <form
-              ref={formRef}
               className="contact-form rv"
               onSubmit={(e) => {
                 e.preventDefault()
@@ -184,10 +147,10 @@ function App() {
               }}
             >
               <fieldset className="topic">
-                <legend className="label-sm">About</legend>
-                {['Project', 'Job opportunity', 'Something else'].map((t) => (
+                <legend className="label-sm">I need</legend>
+                {TOPICS.map((t) => (
                   <label key={t} className={`topic__opt ${topic === t ? 'is-on' : ''}`}>
-                    <input type="radio" name="topic" value={t} checked={topic === t} onChange={() => setTopic(t)} />
+                    <input type="radio" name="topic" value={t} checked={topic === t} onChange={() => pickTopic(t)} />
                     {t}
                   </label>
                 ))}
@@ -206,7 +169,7 @@ function App() {
                 />
               </label>
               <label className="field">
-                <span className="label-sm">Your message</span>
+                <span className="label-sm">{isServiceTopic ? 'Anything I should know? (optional)' : 'Your message'}</span>
                 <textarea rows={4} value={emailMessage} onChange={(e) => setEmailMessage(e.target.value)} />
               </label>
               <div className="form-row">
@@ -215,8 +178,8 @@ function App() {
                   {emailStatus === 'sent' && 'Message sent — thank you.'}
                   {emailStatus === 'sending' && 'Sending…'}
                 </span>
-                <button type="submit" className="btn-ghost" disabled={emailStatus === 'sending'}>
-                  Send message
+                <button type="submit" className="btn-pill" disabled={emailStatus === 'sending'}>
+                  {isServiceTopic ? service.cta : 'Send message'}
                 </button>
               </div>
             </form>
@@ -228,10 +191,7 @@ function App() {
           </div>
         </section>
 
-        {/* 8 — The laptop closes and sinks away */}
-        <div data-stage="footer">
-          <Footer />
-        </div>
+        <Footer />
       </main>
     </div>
   )

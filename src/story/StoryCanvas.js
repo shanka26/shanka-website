@@ -1,6 +1,9 @@
 import React, { useEffect, useRef } from 'react'
 import LaptopScene from './LaptopScene'
 import { resolveStage } from './stages'
+import { SERVICES } from '../data/services'
+
+const SERVICE_IDS = SERVICES.map((s) => s.id)
 
 const KEYS = ['x', 'y', 'rx', 'ry', 'rz', 'lid', 'scale', 'glow']
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v))
@@ -12,18 +15,24 @@ const smooth = (t) => t * t * (3 - 2 * t)
  * viewport centre the laptop sits exactly in that stage's pose, and it eases
  * between neighbouring anchors as you scroll. Elements with [data-progress]
  * get a --p (0..1) and --glow CSS variable for their own scroll effects.
+ * Stages whose screen is 'service' show whichever service is picked.
  */
-export default function StoryCanvas({ projectImages }) {
+export default function StoryCanvas({ service }) {
   const canvasRef = useRef(null)
+  const serviceRef = useRef(service)
+
+  useEffect(() => {
+    serviceRef.current = service
+  }, [service])
 
   useEffect(() => {
     const canvas = canvasRef.current
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     let scene
     try {
-      scene = new LaptopScene(canvas, { projectImages })
+      scene = new LaptopScene(canvas, { serviceIds: SERVICE_IDS })
     } catch (err) {
-      // No WebGL: the page still works; CSS shows static screenshots instead.
+      // No WebGL: the page still works; CSS shows a flat drawing instead.
       document.documentElement.classList.add('no-webgl')
       return undefined
     }
@@ -100,7 +109,7 @@ export default function StoryCanvas({ projectImages }) {
           pose.ry += mx * 0.12 * open
           pose.rx += my * 0.06 * open
         }
-        scene.setScreen(pose.screen)
+        scene.setScreen(pose.screen === 'service' ? serviceRef.current : pose.screen)
         scene.apply(pose, dt)
         scene.render()
       }
@@ -129,7 +138,7 @@ export default function StoryCanvas({ projectImages }) {
       window.removeEventListener('pointermove', onPointer)
       scene.dispose()
     }
-  }, [projectImages])
+  }, [])
 
   return <canvas ref={canvasRef} className="story-canvas" aria-hidden="true" />
 }
